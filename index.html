@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Management</title>
+</head>
+<body>
+
+<h1>Employee Management System</h1>
+
+<div>
+    Enter Employee ID :- <input id="empId"><br><br>
+    Enter Employee Name :- <input id="empName"><br><br>
+    Enter Department :- <input id="empDept"><br><br>
+    Enter Salary :- <input id="empSalary"><br><br>
+
+    <button onclick="handleSubmit()">Add Employee</button>
+</div>
+
+<br>
+
+<table border="1" width="100%">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Department</th>
+        <th>Salary</th>
+    </tr>
+    <tbody id="table"></tbody>
+</table>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    // Static Array (like form data)
+    let employees = [];
+
+    function handleSubmit() {
+        let id = document.getElementById("empId").value;
+        let name = document.getElementById("empName").value;
+        let dept = document.getElementById("empDept").value;
+        let salary = document.getElementById("empSalary").value;
+
+        // Validation (same logic as your form)
+        if (id !== "" && name !== "" && dept !== "" && salary !== "") {
+
+            employees.push({
+                id: id,
+                name: name,
+                dept: dept,
+                salary: salary
+            });
+
+            Swal.fire({
+                title: "Employee Added Successfully!",
+                icon: "success"
+            });
+
+            showEmployees();
+            clearInputs();
+        }
+        else {
+            Swal.fire({
+                title: "Please fill all the fields",
+                icon: "error"
+            });
+        }
+    }
+
+    function showEmployees() {
+        let table = document.getElementById("table");
+        table.innerHTML = "";
+
+        employees.forEach(function(emp) {
+            table.innerHTML += `
+                <tr>
+                    <td>${emp.id}</td>
+                    <td>${emp.name}</td>
+                    <td>${emp.dept}</td>
+                    <td>${emp.salary}</td>
+                </tr>
+            `;
+        });
+    }
+
+    function clearInputs() {
+        document.getElementById("empId").value = "";
+        document.getElementById("empName").value = "";
+        document.getElementById("empDept").value = "";
+        document.getElementById("empSalary").value = "";
+    }
+</script>
+
+</body>
+</html>
